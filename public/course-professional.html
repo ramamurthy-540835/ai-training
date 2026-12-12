@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senior Engineer → AI Engineer — Professional Level Syllabus | NELTURE Academy</title>
+<meta name="description" content="Full 10-week syllabus for NELTURE Academy's professional-level AI program: LLM engineering, agentic systems with Google ADK, enterprise RAG, GCP at scale, governance and an employer-domain capstone.">
+<link rel="canonical" href="https://nelture.ai/course-professional.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .week { background:#fff; border:1px solid var(--line); border-left:4px solid var(--blue); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+  .week h3 { color:var(--navy); font-size:1.05rem; margin-bottom:4px; }
+  .week .goal { color:var(--blue-dark); font-size:.85rem; font-weight:700; margin-bottom:10px; }
+  .week ul { margin:0 0 8px 18px; font-size:.92rem; color:var(--slate); }
+  .week .lab { background:var(--mist); border-radius:8px; padding:10px 14px; font-size:.88rem; margin-top:8px; }
+  .week .lab b { color:var(--navy); }
+  .facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin:24px 0; }
+  .facts div { background:var(--mist); border-radius:10px; padding:14px 16px; text-align:center; }
+  .facts b { display:block; color:var(--blue-dark); font-size:1.15rem; }
+  .facts span { font-size:.8rem; color:var(--slate); }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="/">NATURE LABS <span>· NELTURE.AI</span></a>
+  <div class="navlinks">
+    <a href="https://nelture.ai/gst-easy.html">GST Easy</a>
+    <a href="https://nelture.ai/prism-ai.html">PRISM AI</a>
+    <a href="https://nelture.ai/semiconductors.html">Semiconductors &amp; QD</a>
+    <a class="active" href="/">Academy</a>
+    <a href="https://nelture.ai/clients.html">Clients &amp; Ecosystem</a>
+    <a href="https://nelture.ai/investors.html">Investors</a>
+    <a class="btn" href="/#register" data-event="cta_click" data-label="nav_course_pro_register">Register Now</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker" style="color:var(--sky)">NELTURE ACADEMY · LEVEL 3 · FULL SYLLABUS</div>
+  <h1>💼 Senior Engineer → <em>AI Engineer</em></h1>
+  <p class="lead">A 10-week, weekend-friendly conversion program for developers, data analysts and
+  architects. Production patterns only — taught by the team that runs GST Easy and PRISM AI with
+  live clients — ending in a deployable pilot for your own employer's domain.</p>
+  <a class="btn gold" href="/#register" data-event="cta_click" data-label="course_pro_register">Register for a Batch</a>&nbsp;
+  <a class="btn inverse" href="/#pricing" data-event="cta_click" data-label="course_pro_fees">Fees: ₹49,999 · $1,999 · $1,499</a>
+</div></header>
+
+<section><div class="wrap">
+  <div class="facts">
+    <div><b>10 weeks</b><span>weekend-friendly</span></div>
+    <div><b>2 × 2.5 h</b><span>live sessions / week</span></div>
+    <div><b>Full GCP suite</b><span>Vertex AI · ADK · BigQuery</span></div>
+    <div><b>NDA-friendly</b><span>employer-domain capstone</span></div>
+    <div><b>≤ 20</b><span>professionals per batch</span></div>
+  </div>
+
+  <div class="kicker">Week-by-Week Course Content</div>
+  <h2>The complete 10-week syllabus.</h2>
+  <p class="sub">Every week: one deep-dive session, one build session, and a production-pattern lab
+  in your own GCP sandbox. Code reviews by NELTURE engineers throughout.</p>
+
+  <div class="week"><h3>Week 1 — LLM internals for practitioners &amp; API engineering</h3>
+    <div class="goal">Goal: replace folk knowledge with engineering understanding.</div>
+    <ul>
+      <li>Tokens, context windows, sampling parameters, KV cache — what actually drives latency and cost.</li>
+      <li>Model landscape: frontier vs. open-weight; choosing by task, latency, privacy and price.</li>
+      <li>Gemini API on Vertex AI: system instructions, streaming, structured (JSON-schema) output, function calling, error handling and retries.</li>
+    </ul>
+    <div class="lab"><b>Lab:</b> Build a resilient LLM service wrapper — typed outputs, retry/backoff, token budgeting, cost logging per request.</div></div>
+
+  <div class="week"><h3>Week 2 — Context engineering &amp; evaluation harnesses</h3>
+    <div class="goal">Goal: stop guessing whether prompts work — measure them.</div>
+    <ul>
+      <li>Context engineering: instruction hierarchies, few-shot selection, output contracts, prompt versioning in git.</li>
+      <li>Golden sets, rubric scoring, LLM-as-judge (and its failure modes); regression testing prompts in CI.</li>
+      <li>Determinism, caching and reproducibility concerns in production.</li>
+    </ul>
+    <div class="lab"><b>Lab:</b> Stand up an eval harness with a 50-case golden set; demonstrate a prompt change that improves measured quality without regressions.</div></div>
+
+  <div class="week"><h3>Week 3 — Agentic design patterns with Google ADK</h3>
+    <div class="goal">Goal: know when (and when not) to reach for agents.</div>
+    <ul>
+      <li>Workflow vs. agent: routing, chaining, parallelisation, orchestrator-worker, evaluator-optimiser patterns.</li>
+      <li>Google Agent Development Kit: agents, tools, sessions, state; tracing and debugging agent runs.</li>
+      <li>Tool design that models can actually use: naming, schemas, error surfaces.</li>
+    </ul>
+    <div class="lab"><b>Lab:</b> Convert a brittle single-prompt workflow into a routed multi-step ADK pipeline; compare quality and cost.</div></div>
+
+  <div class="week"><h3>Week 4 — Multi-agent systems, memory &amp; guardrails</h3>
+    <div class="goal">Goal: orchestration with control, not chaos.</div>
+    <ul>
+      <li>Multi-agent topologies; delegation and hand-off; shared state vs. message passing.</li>
+      <li>Memory: session, long-term, retrieval-backed; summarisation strategies for long tasks.</li>
+      <li>Guardrails: input/output filtering, permission scoping, human-in-the-loop gates, prompt-injection defence.</li>
+    </ul>
+    <div class="lab"><b>Lab:</b> Build an invoice-exception review agent (modelled on our GST Easy production flow) with a human approval gate and injection-resistant tool access.</div></div>
+
+  <div class="week"><h3>Week 5 — Enterprise RAG I: retrieval that works</h3>
+    <div class="goal">Goal: retrieval quality is the product — engineer it.</div>
+    <ul>
+      <li>Document pipelines: parsing PDFs/scans/tables; chunking strategies and their measurable trade-offs.</li>
+      <li>Embeddings, vector stores (Vertex AI Vector Search), hybrid dense+keyword search, re-ranking.</li>
+      <li>Metadata architecture: filters, permissions-aware retrieval, freshness.</li>
+    </ul>
+    <div class="lab"><b>Lab:</b> Build a retrieval layer over a messy real corpus; benchmark three chunking strategies with hit-rate metrics.</div></div>
+
+  <div class="week"><h3>Week 6 — Enterprise RAG II: faithfulness &amp; hallucination control</h3>
+    <div class="goal">Goal: answers your legal team can live with.</div>
+    <ul>
+      <li>Grounded synthesis: citation enforcement, "I don't know" behaviour, answerability checks.</li>
+      <li>RAG evaluation: faithfulness, relevance, context precision/recall; building a RAG eval suite.</li>
+      <li>Failure analysis workflow: from bad answer → root cause (retrieval? synthesis? data?) → fix.</li>
+    </ul>
+    <div class="lab"><b>Lab:</b> Take your Week-5 system to measured ≥90% faithfulness on the eval suite; write the failure-analysis report for the remainder.</div></div>
+
+  <div class="week"><h3>Week 7 — AI on GCP at scale: data &amp; pipelines</h3>
+    <div class="goal">Goal: the platform skills that separate pilots from products.</div>
+    <ul>
+      <li>BigQuery for AI workloads; BigQuery ML; feature pipelines; connecting enterprise data safely.</li>
+      <li>Vertex AI pipelines, model registry, batch vs. online serving.</li>
+      <li>IAM and security: service accounts, least privilege, VPC-SC concepts, secrets management.</li>
+    </ul>
+    <div class="lab"><b>Lab:</b> Build a scheduled pipeline: BigQuery data → embedding refresh → index update, running under a locked-down service account.</div></div>
+
+  <div class="week"><h3>Week 8 — Deployment, observability &amp; cost governance</h3>
+    <div class="goal">Goal: run GenAI like a grown-up production service.</div>
+    <ul>
+      <li>Cloud Run deployment: containers, revisions, concurrency, cold starts; CI/CD with Cloud Build.</li>
+      <li>Observability: structured logging, tracing agent runs, latency budgets, quality dashboards.</li>
+      <li>Cost engineering: token accounting, caching, model tiering (cheap model first), budget alerts.</li>
+    </ul>
+    <div class="lab"><b>Lab:</b> Ship your RAG/agent system to Cloud Run with dashboards, alerting and a per-request cost ledger; load-test it.</div></div>
+
+  <div class="week"><h3>Week 9 — Governance, compliance &amp; responsible AI</h3>
+    <div class="goal">Goal: patterns drawn directly from our PRISM AI governance platform.</div>
+    <ul>
+      <li>Audit trails for AI decisions; explainability expectations by industry (finance, health, public sector).</li>
+      <li>Regulatory map for practitioners: India DPDP Act, EU AI Act risk tiers, US sectoral guidance — what engineers must build for each.</li>
+      <li>Data privacy in LLM systems: PII handling, redaction, retention, data residency on GCP.</li>
+      <li>Model risk: bias testing, red-teaming your own system, incident response for AI failures.</li>
+    </ul>
+    <div class="lab"><b>Lab:</b> Apply the NELTURE governance checklist to your capstone design; produce the audit-and-privacy section of your architecture document.</div></div>
+
+  <div class="week"><h3>Week 10 — Capstone: an AI pilot for your employer</h3>
+    <div class="goal">Goal: leave with something your company can actually use.</div>
+    <ul>
+      <li>Build an AI feature for your own employer's domain — NDA-friendly: use representative synthetic data, keep real data inside your org.</li>
+      <li>1-on-1 architecture reviews with NELTURE senior engineers; scope-cutting and pilot-sizing coaching.</li>
+      <li>Final review board: live demo + architecture walkthrough + governance section defence.</li>
+    </ul>
+    <div class="lab"><b>Deliverables:</b> deployable pilot on Cloud Run · architecture document · eval results · governance checklist · 10-slide internal pitch for your management.</div></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2 class="small" style="margin-top:0;">Prerequisites, assessment &amp; certification</h2>
+  <table class="plain" style="margin-top:10px;">
+    <tr><th style="width:24%;">Area</th><th>Details</th></tr>
+    <tr><td>Who it's for</td><td>Software engineers, data analysts/engineers, QA leads and architects with ~2+ years of experience. Comfortable in at least one programming language (course labs are in Python; a fast-track Python bridge is provided at registration).</td></tr>
+    <tr><td>Tech stack</td><td>Python, Gemini API, Vertex AI (models, Vector Search, pipelines), Google ADK, BigQuery &amp; BigQuery ML, Cloud Run, Cloud Build, Docker, Git. Personal cost-capped GCP sandbox included; corporate cohorts may run inside the employer's GCP organisation.</td></tr>
+    <tr><td>Assessment</td><td>8 production-pattern labs (50%) + capstone with review-board defence (50%). Code reviews on every lab by NELTURE engineers.</td></tr>
+    <tr><td>Certification path</td><td>NELTURE Academy "AI Engineer" certificate with verifiable capstone link; structured prep track for the <b>Google Cloud Professional Machine Learning Engineer</b> exam (exam fee not included).</td></tr>
+    <tr><td>Schedule</td><td>Two live sessions per week of 2.5 hours, scheduled for working professionals: IST weekday evening + weekend morning (India batches); ET/PT evenings (US batches). All sessions recorded.</td></tr>
+  </table>
+  <p style="margin-top:26px;">
+    <a class="btn" href="/#register" data-event="cta_click" data-label="course_pro_bottom_register">Register — Professional Level</a>&nbsp;
+    <a class="btn ghost" href="/#pricing">See all fees</a>&nbsp;
+    <a class="btn ghost" href="/course-executive.html">Next level: Executive syllabus →</a>
+  </p>
+</div></section>
+
+<footer><div class="wrap">
+  <b style="color:#fff;">NELTURE.AI Private Limited</b> · a Nature Labs-backed company · CIN U62013TN2026PTC199511<br>
+  2nd Floor, 8th Street, Cross Cut Road, Ram Nagar, Gandhipuram, Coimbatore 641018 (opp. Gandhipuram Bus Stand)<br>
+  <a href="/">Academy</a> · <a href="/course-school.html">School</a> · <a href="/course-college.html">College</a> · <a href="/course-professional.html">Professional</a> · <a href="/course-executive.html">Executive</a> · <a href="https://nelture.ai/privacy.html">Privacy &amp; Analytics</a>
+  <div class="fine">Syllabus is indicative and refined each cohort. Google Cloud, Vertex AI, Gemini and ADK are products of Google LLC; certification exams are administered by Google and exam fees are not included. © 2026 NELTURE.AI Private Limited.</div>
+</div></footer>
+
+<div id="consent"><div class="wrap">
+  <span>We use privacy-respecting analytics (Page Pulse) to improve this site. No personal, financial or authentication data is tracked. <a href="https://nelture.ai/privacy.html">Learn more</a>.</span>
+  <span><button class="btn" id="consent-accept">Allow analytics</button>&nbsp;<button class="btn ghost" id="consent-decline" style="color:#fff !important;border-color:#fff;">Decline</button></span>
+</div></div>
+
+<script src="/site.js" defer></script>
+</body>
+</html>
