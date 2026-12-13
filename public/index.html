@@ -547,6 +547,7 @@
     <p class="form-note" id="p-msg">You will be redirected to Cashfree's secure payment page. We never see or store
     your card or UPI details. Fees include GST where applicable; receipt is emailed by Cashfree.</p>
   </form>
+  <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
   <script>
   (function(){
     var P={school:14999,college:29999,professional:49999,executive:74999};
@@ -567,15 +568,36 @@
         email:document.getElementById("p-email").value.trim(),phone:document.getElementById("p-phone").value.trim(),
         promo:document.getElementById("p-promo").value.trim()};
       if(!payload.level||!payload.name||!payload.email||!payload.phone){msg.textContent="Please fill level, name, email and phone.";return;}
-      b.disabled=true;b.textContent="Creating secure payment link…";
+      b.disabled=true;b.textContent="Starting secure checkout…";
       fetch("/api/pay",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)})
         .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
         .then(function(res){
-          if(res.ok&&res.j.link_url){msg.textContent="Redirecting to Cashfree…";location.href=res.j.link_url;}
-          else{b.disabled=false;b.textContent="Proceed to Secure Payment →";msg.textContent=(res.j&&res.j.error)||"Could not start payment — please register above and we will invoice you by email.";}
+          if(res.ok&&res.j.payment_session_id&&window.Cashfree){
+            msg.textContent="Opening Cashfree secure checkout…";
+            Cashfree({mode:"production"}).checkout({paymentSessionId:res.j.payment_session_id,redirectTarget:"_self"});
+          } else {
+            b.disabled=false;b.textContent="Proceed to Secure Payment →";
+            msg.textContent=(res.j&&res.j.error)||"Could not start payment — please register above and we will invoice you by email.";
+          }
         })
         .catch(function(){b.disabled=false;b.textContent="Proceed to Secure Payment →";msg.textContent="Network error — please register above and we will invoice you by email.";});
     });
+    /* returning from Cashfree: show payment status banner */
+    try {
+      var q=new URLSearchParams(location.search);
+      if(q.get("payment")==="done"&&q.get("order_id")){
+        var m=document.getElementById("p-msg");
+        m.textContent="Checking payment status…";
+        document.getElementById("pay").scrollIntoView();
+        fetch("/api/payment-status?order_id="+encodeURIComponent(q.get("order_id")))
+          .then(function(r){return r.json();})
+          .then(function(j){
+            if(j.order_status==="PAID"){m.innerHTML="<b style='color:var(--green);'>✅ Payment received — thank you!</b> Your receipt is emailed by Cashfree; batch confirmation and portal login details follow by email.";}
+            else if(j.order_status==="ACTIVE"){m.innerHTML="Payment not completed yet. You can retry above, or we will invoice you by email.";}
+            else{m.textContent="Payment status: "+(j.order_status||"unknown")+". We will confirm by email.";}
+          }).catch(function(){m.textContent="Could not verify payment status — we will confirm by email.";});
+      }
+    } catch(e){}
   })();
   </script>
 </div></section>
