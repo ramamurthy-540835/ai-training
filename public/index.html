@@ -518,8 +518,70 @@
   </form>
 </div></section>
 
+<!-- PAY ONLINE -->
+<section class="alt" id="pay"><div class="wrap">
+  <div class="kicker">Pay Fees Online · India 🇮🇳</div>
+  <h2>Secure online payment — UPI, cards, netbanking.</h2>
+  <p class="sub">For learners in India: pay your course fee instantly through Cashfree's secure
+  payment page. Your promo code is applied automatically. USA &amp; international learners receive
+  an invoice by email after registration.</p>
+  <form class="enquiry" id="payform" onsubmit="return false;" style="max-width:640px;">
+    <label for="p-level">Program level *</label>
+    <select id="p-level" required>
+      <option value="">Select…</option>
+      <option value="school">School — ₹14,999</option>
+      <option value="college">College — ₹29,999</option>
+      <option value="professional">Professional — ₹49,999</option>
+      <option value="executive">Executive — ₹74,999</option>
+    </select>
+    <label for="p-name">Full name *</label>
+    <input id="p-name" type="text" required placeholder="Name as on registration">
+    <label for="p-email">Email *</label>
+    <input id="p-email" type="email" required placeholder="you@example.com">
+    <label for="p-phone">Phone (for payment receipt) *</label>
+    <input id="p-phone" type="tel" required placeholder="+91 …">
+    <label for="p-promo">Promo code</label>
+    <input id="p-promo" type="text" placeholder="EARLY20, WINTER25, TEAM10, TEAM15, REFER10">
+    <p id="p-price" style="margin-top:12px;font-weight:700;color:var(--navy);"></p>
+    <p style="margin-top:14px;"><button class="btn" id="p-go" type="button">Proceed to Secure Payment →</button></p>
+    <p class="form-note" id="p-msg">You will be redirected to Cashfree's secure payment page. We never see or store
+    your card or UPI details. Fees include GST where applicable; receipt is emailed by Cashfree.</p>
+  </form>
+  <script>
+  (function(){
+    var P={school:14999,college:29999,professional:49999,executive:74999};
+    var C={EARLY20:20,WINTER25:25,TEAM10:10,TEAM15:15,REFER10:10};
+    var fmt=function(n){return "₹"+n.toLocaleString("en-IN");};
+    function price(){
+      var l=document.getElementById("p-level").value, pr=document.getElementById("p-promo").value.trim().toUpperCase();
+      var el=document.getElementById("p-price");
+      if(!l){el.textContent="";return;}
+      var base=P[l], d=C[pr]||0, now=Math.round(base*(1-d/100));
+      el.innerHTML=d?("Payable: <s style='color:#9aa5b5;font-weight:600;'>"+fmt(base)+"</s> <span style='color:var(--green);'>"+fmt(now)+"</span> ("+pr+" − "+d+"%)"):("Payable: "+fmt(base));
+    }
+    document.getElementById("p-level").addEventListener("change",price);
+    document.getElementById("p-promo").addEventListener("input",price);
+    document.getElementById("p-go").addEventListener("click",function(){
+      var b=this, msg=document.getElementById("p-msg");
+      var payload={level:document.getElementById("p-level").value,name:document.getElementById("p-name").value.trim(),
+        email:document.getElementById("p-email").value.trim(),phone:document.getElementById("p-phone").value.trim(),
+        promo:document.getElementById("p-promo").value.trim()};
+      if(!payload.level||!payload.name||!payload.email||!payload.phone){msg.textContent="Please fill level, name, email and phone.";return;}
+      b.disabled=true;b.textContent="Creating secure payment link…";
+      fetch("/api/pay",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)})
+        .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+        .then(function(res){
+          if(res.ok&&res.j.link_url){msg.textContent="Redirecting to Cashfree…";location.href=res.j.link_url;}
+          else{b.disabled=false;b.textContent="Proceed to Secure Payment →";msg.textContent=(res.j&&res.j.error)||"Could not start payment — please register above and we will invoice you by email.";}
+        })
+        .catch(function(){b.disabled=false;b.textContent="Proceed to Secure Payment →";msg.textContent="Network error — please register above and we will invoice you by email.";});
+    });
+  })();
+  </script>
+</div></section>
+
 <!-- CTA -->
-<section class="alt"><div class="wrap">
+<section><div class="wrap">
   <div class="cta">
     <h2>From first "hello, world" to board-level AI strategy.</h2>
     <p style="margin:10px 0 24px; opacity:.92;">One academy, four levels, delivered in India, the USA and worldwide — with the full Google Cloud suite under every learner's fingertips.</p>
