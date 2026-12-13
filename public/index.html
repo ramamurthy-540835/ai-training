@@ -27,6 +27,9 @@
   .price-row { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px dashed var(--line); padding: 8px 0; font-size: .93rem; }
   .price-row b { color: var(--navy); font-size: 1.05rem; }
   .price-row span.flag { font-size: .88rem; color: var(--slate); }
+  .price-row s { color: #9aa5b5; font-weight: 600; font-size: .82rem; margin-right: 6px; }
+  .price-row .now { color: var(--green); }
+  .offer-tag { background: #e6f4ea; color: var(--green); font-size: .72rem; font-weight: 800; letter-spacing: .4px; padding: 3px 10px; border-radius: 999px; display: inline-block; margin-bottom: 12px; }
   .price-card ul { margin: 14px 0 18px 18px; font-size: .88rem; color: var(--slate); }
   .price-card .btn { margin-top: auto; text-align: center; }
   .ribbon { position: absolute; top: 14px; right: -34px; transform: rotate(38deg); background: var(--gold); color: var(--navy); font-size: .68rem; font-weight: 800; letter-spacing: 1px; padding: 4px 40px; }
@@ -79,6 +82,7 @@
         <span class="chip">🧾 Tax-efficient corporate billing</span>
         <a class="chip" href="#batches">🗓️ Next batch: Mon 15 Dec 2026 · 6:30 PM EST</a>
         <a class="chip" href="#offers">🏷️ Early-bird 20% off till 18 Dec</a>
+        <span class="chip">🤝 USA programs in partnership with Nature Labs</span>
       </div>
     </div>
     <div>
@@ -97,7 +101,7 @@
   <div class="cards">
     <div class="card"><div class="ico">🛠️</div><h3>Project-first</h3><p>Every level ends with a shipped capstone — a science-fair AI demo, a portfolio app, or an enterprise agent pilot — not just a quiz score.</p></div>
     <div class="card"><div class="ico">☁️</div><h3>Real cloud, real tools</h3><p>Learners work inside a managed Google Cloud sandbox: Vertex AI, Gemini, BigQuery, Cloud Run — the exact stack enterprises deploy.</p></div>
-    <div class="card"><div class="ico">🌏</div><h3>Global delivery</h3><p>Live online cohorts timed for India (IST) and USA (ET/PT), plus on-campus and corporate on-site delivery in Tamil Nadu and beyond.</p></div>
+    <div class="card"><div class="ico">🌏</div><h3>Global delivery</h3><p>Live online cohorts timed for India (IST) and USA (ET/PT), plus on-campus and corporate on-site delivery. USA programs are delivered in partnership with <b>Nature Labs</b>.</p></div>
     <div class="card"><div class="ico">📜</div><h3>Certificates that mean something</h3><p>NELTURE Academy completion certificate with a verifiable project link, plus guided prep for official Google Cloud certifications.</p></div>
   </div>
 </div></section>
@@ -208,9 +212,10 @@
     <div class="price-card">
       <h3>🎒 School Level</h3>
       <div class="who">Grades 6–12 · 12 weeks · Young AI Innovators</div>
-      <div class="price-row"><span class="flag">🇮🇳 India</span><b>₹14,999</b></div>
-      <div class="price-row"><span class="flag">🇺🇸 USA</span><b>$499</b></div>
-      <div class="price-row"><span class="flag">🌍 Other countries</span><b>$399</b></div>
+      <div class="offer-tag">🏷️ EARLY20 applied · till 18 Dec 2026</div>
+      <div class="price-row"><span class="flag">🇮🇳 India</span><b><s>₹14,999</s><span class="now">₹11,999</span></b></div>
+      <div class="price-row"><span class="flag">🇺🇸 USA</span><b><s>$499</s><span class="now">$399</span></b></div>
+      <div class="price-row"><span class="flag">🌍 Other countries</span><b><s>$399</s><span class="now">$319</span></b></div>
       <ul>
         <li>24 live sessions + mentor hours</li>
         <li>Teachable Machine &amp; safe Gemini labs</li>
@@ -225,9 +230,10 @@
       <div class="ribbon">POPULAR</div>
       <h3>🎓 College Level</h3>
       <div class="who">UG / PG students · 16 weeks · Career Launchpad</div>
-      <div class="price-row"><span class="flag">🇮🇳 India</span><b>₹29,999</b></div>
-      <div class="price-row"><span class="flag">🇺🇸 USA</span><b>$999</b></div>
-      <div class="price-row"><span class="flag">🌍 Other countries</span><b>$799</b></div>
+      <div class="offer-tag">🏷️ EARLY20 applied · till 18 Dec 2026</div>
+      <div class="price-row"><span class="flag">🇮🇳 India</span><b><s>₹29,999</s><span class="now">₹23,999</span></b></div>
+      <div class="price-row"><span class="flag">🇺🇸 USA</span><b><s>$999</s><span class="now">$799</span></b></div>
+      <div class="price-row"><span class="flag">🌍 Other countries</span><b><s>$799</s><span class="now">$639</span></b></div>
       <ul>
         <li>48+ live sessions &amp; graded labs</li>
         <li>GCP sandbox project included</li>
@@ -241,9 +247,10 @@
     <div class="price-card">
       <h3>💼 Professional Level</h3>
       <div class="who">Developers, analysts, architects · 10 weeks</div>
-      <div class="price-row"><span class="flag">🇮🇳 India</span><b>₹49,999</b></div>
-      <div class="price-row"><span class="flag">🇺🇸 USA</span><b>$1,999</b></div>
-      <div class="price-row"><span class="flag">🌍 Other countries</span><b>$1,499</b></div>
+      <div class="offer-tag">🏷️ EARLY20 applied · till 18 Dec 2026</div>
+      <div class="price-row"><span class="flag">🇮🇳 India</span><b><s>₹49,999</s><span class="now">₹39,999</span></b></div>
+      <div class="price-row"><span class="flag">🇺🇸 USA</span><b><s>$1,999</s><span class="now">$1,599</span></b></div>
+      <div class="price-row"><span class="flag">🌍 Other countries</span><b><s>$1,499</s><span class="now">$1,199</span></b></div>
       <ul>
         <li>Weekend-friendly live cohort</li>
         <li>Full GCP lab suite + ADK agents</li>
@@ -257,9 +264,10 @@
     <div class="price-card">
       <h3>🧭 Executive Level</h3>
       <div class="who">CXOs, VPs, founders · 6 weeks of masterclasses</div>
-      <div class="price-row"><span class="flag">🇮🇳 India</span><b>₹74,999</b></div>
-      <div class="price-row"><span class="flag">🇺🇸 USA</span><b>$2,999</b></div>
-      <div class="price-row"><span class="flag">🌍 Other countries</span><b>$2,499</b></div>
+      <div class="offer-tag">🏷️ EARLY20 applied · till 18 Dec 2026</div>
+      <div class="price-row"><span class="flag">🇮🇳 India</span><b><s>₹74,999</s><span class="now">₹59,999</span></b></div>
+      <div class="price-row"><span class="flag">🇺🇸 USA</span><b><s>$2,999</s><span class="now">$2,399</span></b></div>
+      <div class="price-row"><span class="flag">🌍 Other countries</span><b><s>$2,499</s><span class="now">$1,999</span></b></div>
       <ul>
         <li>Weekly masterclass + private clinics</li>
         <li>Board-ready governance &amp; ROI toolkits</li>
@@ -278,9 +286,11 @@
     <tr><td>College / university partnership</td><td>Semester-embedded AI track, faculty development, lab setup on GCP.</td><td>Per-student pricing with institutional discounts — request a proposal.</td></tr>
     <tr><td>School AI club (annual)</td><td>Weekly sessions, teacher enablement, annual AI fair.</td><td>Annual engagement pricing — request a proposal.</td></tr>
   </table>
-  <p class="fineprint">Fees shown are per learner, inclusive of study materials and platform access. India fees attract GST
-  at the prevailing rate; USA and international fees are quoted exclusive of any applicable local taxes. Group,
-  early-bird and scholarship discounts available — ask when you register.</p>
+  <p class="fineprint">Green prices show the <b>EARLY20</b> early-bird offer (valid for registrations till 18 Dec 2026);
+  struck-through amounts are the standard list prices, which apply afterwards unless another offer code is used.
+  Fees are per learner, inclusive of study materials and platform access. India fees attract GST at the prevailing
+  rate; USA and international fees are quoted exclusive of any applicable local taxes. USA programs are delivered in
+  partnership with Nature Labs. Group and scholarship discounts available — ask when you register.</p>
 </div></section>
 
 <!-- TAX BENEFITS -->
